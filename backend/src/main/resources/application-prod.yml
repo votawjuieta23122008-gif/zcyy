@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    password: ${DB_PASSWORD}
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+app:
+  jwt:
+    secret: ${JWT_SECRET}
