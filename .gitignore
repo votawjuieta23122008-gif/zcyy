@@ -8,6 +8,8 @@ backend/config/application.properties
 .env
 .env.local
 .env.*.local
+.env.*
+!.env.example
 .idea/
 .vscode/
 *.iml
@@ -15,4 +17,5 @@ backend/config/application.properties
 *.key
 *.pem
 *.p12
+*.pfx
 *.log
