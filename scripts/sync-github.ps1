@@ -12,7 +12,8 @@ function Invoke-RepoGit {
     }
 }
 
-if ((Invoke-RepoGit remote get-url --push --all origin) -cne $expectedOrigin) {
+$pushUrls = @(Invoke-RepoGit remote get-url --push --all origin)
+if ($pushUrls.Count -ne 1 -or $pushUrls[0] -cne $expectedOrigin) {
     throw 'The origin push URL does not match the private repository.'
 }
 if ((Invoke-RepoGit branch --show-current) -cne 'main') { return }
