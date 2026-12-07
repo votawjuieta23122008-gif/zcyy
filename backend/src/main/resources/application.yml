@@ -5,6 +5,8 @@ server:
       charset: UTF-8
       force: true
 spring:
+  profiles:
+    default: local
   application:
     name: campus-exam-platform
   datasource:

@@ -11,7 +11,7 @@
 
 ## 本地启动
 
-1. 启动 MySQL，并按 [后端说明](backend/README.md)运行数据库初始化脚本。
+1. 启动 MySQL，并按 [后端说明](backend/README.md)配置本机数据库账号。后端首次以本地配置启动时会创建 `campus_exam` 并初始化演示数据。
 2. 启动 Redis 和后端，后端默认使用 `http://localhost:8080`。
 3. 进入 `frontend/`，执行 `npm.cmd run dev`，在浏览器访问 `http://localhost:5173`。
 

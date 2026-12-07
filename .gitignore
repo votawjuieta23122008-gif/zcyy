@@ -3,8 +3,10 @@ dist/
 backend/target/
 backend/uploads/
 backend/runtime-logs/
+frontend/public/paper-assets/
 backend/.env
 backend/config/application.properties
+backend/config/application-local.properties
 .env
 .env.local
 .env.*.local

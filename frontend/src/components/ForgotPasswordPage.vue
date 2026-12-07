@@ -55,25 +55,25 @@ const emit = defineEmits(['request', 'confirm', 'back', 'edit-account'])
 <style scoped>
 .reset-screen{justify-content:space-between}
 .reset-card{width:min(430px,100%);margin:22px auto;padding:28px 34px;border:1px solid #e7ebf2;border-radius:16px;background:#fff;box-shadow:0 20px 60px #263b6610}
-.reset-back{display:flex;align-items:center;gap:5px;border:0;background:none;color:#738197;font-size:11px;padding:0;margin-bottom:25px}
+.reset-back{display:flex;align-items:center;gap:5px;border:0;background:none;color:#738197;font-size:14px;padding:0;margin-bottom:25px}
 .reset-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:#edf2ff;color:#315ee8}
 h1{font-size:23px;margin:15px 0 6px;color:#202b3c}
-.reset-intro{font-size:11px;line-height:1.7;color:#8592a4;margin:0 0 22px}
+.reset-intro{font-size:14px;line-height:1.7;color:#8592a4;margin:0 0 22px}
 .reset-role-select{display:flex;gap:16px;border:0;padding:0;margin:0 0 17px}
-.reset-role-select legend,.reset-field{font-size:11px;color:#53627a;font-weight:600}
+.reset-role-select legend,.reset-field{font-size:14px;color:#53627a;font-weight:600}
 .reset-role-select legend{margin-bottom:8px}
-.reset-role-select label{display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer}
+.reset-role-select label{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
 .reset-role-select input{accent-color:#315ee8}
 .reset-field{display:block;margin:13px 0}
 .reset-field span{display:flex;align-items:center;gap:9px;height:42px;margin-top:7px;padding:0 11px;border:1px solid #dfe6f0;border-radius:8px;color:#9aa8ba}
-.reset-field input{width:100%;border:0;outline:0;color:#253349;font-size:11px}
+.reset-field input{width:100%;border:0;outline:0;color:#253349;font-size:14px}
 .reset-field input:disabled{background:#f7f9fc;color:#8190a4}
-.reset-edit,.reset-resend{display:block;margin:3px 0 13px auto;border:0;background:none;color:#315ee8;font-size:10px}
+.reset-edit,.reset-resend{display:block;margin:3px 0 13px auto;border:0;background:none;color:#315ee8;font-size:13px}
 .reset-resend:disabled{color:#9ba7b9;cursor:default}
-.reset-error,.reset-message{font-size:11px;line-height:1.5}
+.reset-error,.reset-message{font-size:14px;line-height:1.5}
 .reset-error{color:#c94d4d}.reset-message{color:#27845d}
-.reset-submit{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:42px;margin-top:18px;border:0;border-radius:8px;background:#315ee8;color:#fff;font-size:12px;font-weight:700}
+.reset-submit{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:42px;margin-top:18px;border:0;border-radius:8px;background:#315ee8;color:#fff;font-size:14px;font-weight:700}
 .reset-submit:disabled{opacity:.65;cursor:default}
-.reset-card>small{display:block;margin-top:16px;font-size:10px;color:#9aa7b9;text-align:center}
+.reset-card>small{display:block;margin-top:16px;font-size:13px;color:#9aa7b9;text-align:center}
 @media(max-width:480px){.reset-card{padding:23px 20px}.reset-screen{justify-content:center}}
 </style>

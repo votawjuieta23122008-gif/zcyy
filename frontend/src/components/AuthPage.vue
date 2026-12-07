@@ -1,5 +1,5 @@
 <script setup>
-import { BookOpen, Sparkles, Check, KeyRound, UserRound, Mail, ArrowUpRight, GraduationCap, ShieldCheck } from 'lucide-vue-next'
+import { BookOpen, Sparkles, Check, KeyRound, UserRound, Mail, ArrowUpRight, ShieldCheck } from 'lucide-vue-next'
 
 const props = defineProps({ mode: String, form: Object, error: String, notice: String })
 const emit = defineEmits(['submit', 'switch', 'forgot'])
@@ -85,10 +85,6 @@ function actionToast(message) { window.alert(message) }
             {{ mode === '登录' ? '还没有用户账号？' : '已经有账号？' }}
             <button type="button" @click="switchAuthMode(mode === '登录' ? '注册' : '登录')">{{ mode === '登录' ? '立即注册' : '返回登录' }}</button>
           </p>
-          <template v-if="mode === '登录' && form.role === 'STUDENT'">
-            <div class="auth-separator"><span></span>高校统一身份认证<span></span></div>
-            <button type="button" class="sso-button" @click="actionToast('高校统一身份认证接口待接入')"><GraduationCap :size="16" />使用校园账号登录</button>
-          </template>
           <small class="auth-note">{{ mode === '登录' ? '请按账号实际身份选择入口。' : '注册账号默认进入用户端。' }}</small>
         </form>
       </section>
@@ -99,15 +95,15 @@ function actionToast(message) { window.alert(message) }
 
 <style scoped>
 .auth-role-select{border:0;margin:0 0 15px;padding:0;min-width:0}
-.auth-role-select legend{font-size:10px;color:#586579;font-weight:600;margin-bottom:8px;padding:0}
+.auth-role-select legend{font-size:13px;color:#586579;font-weight:600;margin-bottom:8px;padding:0}
 .auth-role-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .auth-role-options label{display:flex;align-items:center;gap:7px;min-height:56px;padding:9px;border:1px solid #e3e9f2;border-radius:9px;color:#718097;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s}
 .auth-role-options label.selected{border-color:#4267de;background:#f1f5ff;color:#315ee8;box-shadow:0 0 0 2px #4267de12}
 .auth-role-options label:focus-within{outline:2px solid #315ee8;outline-offset:2px}
 .auth-role-options input{position:absolute;opacity:0;width:1px;height:1px}
 .auth-role-options span{display:flex;flex-direction:column;gap:3px;min-width:0}
-.auth-role-options b{font-size:11px;color:#263b62}
-.auth-role-options small{font-size:8px;color:#8a98aa;line-height:1.3}
-.auth-notice{font-size:10px;color:#23835b;margin:8px 0}
-@media(max-width:420px){.auth-role-options label{min-height:54px;padding:7px;gap:5px}.auth-role-options small{font-size:7px}}
+.auth-role-options b{font-size:14px;color:#263b62}
+.auth-role-options small{font-size:11px;color:#8a98aa;line-height:1.3}
+.auth-notice{font-size:13px;color:#23835b;margin:8px 0}
+@media(max-width:420px){.auth-role-options label{min-height:54px;padding:7px;gap:5px}.auth-role-options small{font-size:11px}}
 </style>

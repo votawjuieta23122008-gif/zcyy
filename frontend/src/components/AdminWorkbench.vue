@@ -9,7 +9,7 @@ const dashboardCards = [
   { key: 'users', label: '用户账号', icon: Users, page: '用户管理' },
   { key: 'questions', label: '题库题目', icon: BookOpen, page: '题库管理' },
   { key: 'resources', label: '课程资料', icon: GraduationCap, page: '资料管理' },
-  { key: 'pendingContent', label: '待审核帖子', icon: ShieldCheck, page: '内容审核' },
+  { key: 'pendingContent', label: '待审核帖子', icon: ShieldCheck, page: '内容审核' }
 ]
 const rows = ref([])
 const overview = ref({})
@@ -20,62 +20,149 @@ const editingId = ref(null)
 const question = ref(emptyQuestion())
 const resource = ref(emptyResource())
 const notice = ref({ title: '', body: '', target: '备考总览' })
-function emptyQuestion() { return { categoryId: '', stem: '', optionA: '', optionB: '', optionC: '', optionD: '', answer: 'A', explanation: '', status: 'PUBLISHED' } }
-function emptyResource() { return { title: '', description: '', resourceType: 'DOCUMENT', subject: '行测', fileUrl: '', status: 'PUBLISHED' } }
+function emptyQuestion() {
+  return {
+    categoryId: '',
+    stem: '',
+    optionA: '',
+    optionB: '',
+    optionC: '',
+    optionD: '',
+    answer: 'A',
+    explanation: '',
+    status: 'PUBLISHED'
+  }
+}
+function emptyResource() {
+  return {
+    title: '',
+    description: '',
+    resourceType: 'DOCUMENT',
+    subject: '行测',
+    fileUrl: '',
+    status: 'PUBLISHED'
+  }
+}
 async function load() {
   error.value = ''
   try {
     if (props.page === '管理总览') overview.value = await api('/admin/overview')
-    else if (props.page === '题库管理') { rows.value = await api('/admin/questions'); categories.value = await api('/questions/categories') }
-    else if (props.page === '资料管理') rows.value = await api('/admin/resources')
+    else if (props.page === '题库管理') {
+      rows.value = await api('/admin/questions')
+      categories.value = await api('/questions/categories')
+    } else if (props.page === '资料管理') rows.value = await api('/admin/resources')
     else if (props.page === '用户管理') rows.value = await api('/admin/users')
     else if (props.page === '用户学情') rows.value = await api('/admin/students')
     else if (props.page === '内容审核') rows.value = await api('/admin/community/pending')
     else if (props.page === '通知管理') rows.value = await api('/admin/notices')
-  } catch (e) { error.value = e.message }
+  } catch (e) {
+    error.value = e.message
+  }
 }
 watch(() => props.page, load, { immediate: true })
 async function saveQuestion() {
   try {
     if (!question.value.categoryId) throw new Error('请选择题目分类')
     const path = editingId.value ? `/admin/questions/${editingId.value}` : '/admin/questions'
-    await api(path, { method: editingId.value ? 'PUT' : 'POST', body: JSON.stringify(question.value) })
-    question.value = emptyQuestion(); editingId.value = null; success.value = '题目已保存'; await load()
-  } catch (e) { error.value = e.message }
+    await api(path, {
+      method: editingId.value ? 'PUT' : 'POST',
+      body: JSON.stringify(question.value)
+    })
+    question.value = emptyQuestion()
+    editingId.value = null
+    success.value = '题目已保存'
+    await load()
+  } catch (e) {
+    error.value = e.message
+  }
 }
 async function saveResource() {
   try {
     const path = editingId.value ? `/admin/resources/${editingId.value}` : '/admin/resources'
-    await api(path, { method: editingId.value ? 'PUT' : 'POST', body: JSON.stringify(resource.value) })
-    resource.value = emptyResource(); editingId.value = null; success.value = '资料已保存'; await load()
-  } catch (e) { error.value = e.message }
+    await api(path, {
+      method: editingId.value ? 'PUT' : 'POST',
+      body: JSON.stringify(resource.value)
+    })
+    resource.value = emptyResource()
+    editingId.value = null
+    success.value = '资料已保存'
+    await load()
+  } catch (e) {
+    error.value = e.message
+  }
 }
 async function publishNotice() {
-  try { await api('/admin/notices', { method: 'POST', body: JSON.stringify(notice.value) }); notice.value = { title: '', body: '', target: '备考总览' }; success.value = '通知已发布'; error.value = ''; await load() }
-  catch (e) { error.value = e.message }
+  try {
+    await api('/admin/notices', { method: 'POST', body: JSON.stringify(notice.value) })
+    notice.value = { title: '', body: '', target: '备考总览' }
+    success.value = '通知已发布'
+    error.value = ''
+    await load()
+  } catch (e) {
+    error.value = e.message
+  }
 }
 async function setEnabled(row) {
-  try { await api(`/admin/users/${row.id}/enabled`, { method: 'PATCH', body: JSON.stringify({ enabled: !row.enabled }) }); await load() }
-  catch (e) { error.value = e.message }
+  try {
+    await api(`/admin/users/${row.id}/enabled`, {
+      method: 'PATCH',
+      body: JSON.stringify({ enabled: !row.enabled })
+    })
+    await load()
+  } catch (e) {
+    error.value = e.message
+  }
 }
 async function moderate(row, status) {
-  try { await api(`/admin/community/posts/${row.id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }); await load() }
-  catch (e) { error.value = e.message }
+  try {
+    await api(`/admin/community/posts/${row.id}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status })
+    })
+    await load()
+  } catch (e) {
+    error.value = e.message
+  }
 }
-function editQuestion(row) { editingId.value = row.id; question.value = { ...row }; window.scrollTo({ top: 0, behavior: 'smooth' }) }
-function editResource(row) { editingId.value = row.id; resource.value = { ...row }; window.scrollTo({ top: 0, behavior: 'smooth' }) }
+function editQuestion(row) {
+  editingId.value = row.id
+  question.value = { ...row }
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+function editResource(row) {
+  editingId.value = row.id
+  resource.value = { ...row }
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 async function importQuestions(event) {
   const file = event.target.files?.[0]
   if (!file) return
-  try { const items = JSON.parse(await file.text()); if (!Array.isArray(items)) throw new Error('文件内容应为题目数组'); const result = await api('/admin/questions/batch', { method: 'POST', body: JSON.stringify(items) }); success.value = `已导入 ${result.imported} 道题`; await load() }
-  catch (e) { error.value = e.message }
+  try {
+    const items = JSON.parse(await file.text())
+    if (!Array.isArray(items)) throw new Error('文件内容应为题目数组')
+    const result = await api('/admin/questions/batch', {
+      method: 'POST',
+      body: JSON.stringify(items)
+    })
+    success.value = `已导入 ${result.imported} 道题`
+    await load()
+  } catch (e) {
+    error.value = e.message
+  }
   event.target.value = ''
 }
 async function uploadResourceFile(event) {
   const file = event.target.files?.[0]
   if (!file) return
-  try { const form = new FormData(); form.append('file', file); const result = await api('/admin/resources/upload', { method: 'POST', body: form }); resource.value.fileUrl = result.url; success.value = '文件已上传，请保存资料信息' }
-  catch (e) { error.value = e.message }
+  try {
+    const form = new FormData()
+    form.append('file', file)
+    const result = await api('/admin/resources/upload', { method: 'POST', body: form })
+    resource.value.fileUrl = result.url
+    success.value = '文件已上传，请保存资料信息'
+  } catch (e) {
+    error.value = e.message
+  }
 }
 </script>
 

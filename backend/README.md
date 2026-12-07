@@ -35,10 +35,13 @@ edu.campus.gongkao
 ## 启动
 
 1. 在 MySQL 8 中启动本地服务。
-2. PowerShell 进入 `D:\毕设\backend`，执行 `powershell -ExecutionPolicy Bypass -File .\scripts\init-db.ps1`，按提示输入 root 密码。脚本只创建 `campus_exam` schema，并用 `IF NOT EXISTS` 创建表；种子内容使用可重复插入。
-3. 启动 Redis：`powershell -ExecutionPolicy Bypass -File .\scripts\start-redis.ps1`。
-4. 启动后端：`powershell -ExecutionPolicy Bypass -File .\scripts\run-backend.ps1`，按提示输入 root 密码。接口地址 `http://localhost:8080`。
-5. 在 `D:\毕设\frontend` 另开终端运行 `npm.cmd run dev`；Vite 会把 `/api` 转发至 `http://localhost:8080`。
+2. 在 `D:\毕设\backend` 启动 Redis：`powershell -ExecutionPolicy Bypass -File .\scripts\start-redis.ps1`。
+3. 执行 `powershell -ExecutionPolicy Bypass -File .\scripts\run-backend.ps1`。默认 `local` 配置会创建缺失的 `campus_exam`，建表并补齐示例题目、试卷和资料。接口地址为 `http://localhost:8080`。
+4. 在 `D:\毕设\frontend` 另开终端运行 `npm.cmd run dev`；Vite 会把 `/api` 转发至 `http://localhost:8080`。
+
+在忽略提交的 `backend/config/application-local.properties` 中设置 `app.demo.user-password` 和 `app.demo.admin-password`，启动时会创建缺失的演示用户 `demo-user@example.test` 和管理员 `admin`。重复启动会保留已有账号密码。`prod` 配置下由部署流程管理数据库结构与账号。
+
+需要手动初始化时，可运行 `scripts/init-db.ps1`。它会创建库、运行结构与迁移脚本并导入演示内容。单独执行 `db/schema.sql` 或迁移脚本时，先在 MySQL 客户端选择目标数据库。
 
 需要补充题库演示数据时，可在 MySQL 客户端执行 `SOURCE D:/毕设/backend/src/main/resources/db/demo-questions.sql;`。脚本为“数量关系、资料分析、常识判断”各增加一题，重复执行不会重复插入。
 
@@ -64,7 +67,7 @@ Swagger UI：`http://localhost:8080/swagger-ui.html`；健康检查：`http://lo
 已有数据库升级通知功能时，执行 `src/main/resources/db/migration-20261114-notices.sql`。新数据库执行完整的 `schema.sql`。通知使用 `GET /api/notices`、`POST /api/notices/{id}/read` 和管理员 `POST /api/admin/notices`。管理端还提供题目批量 JSON 导入、资料文件上传及发布状态管理；上传文件默认保存在 `backend/uploads`，可用 `UPLOAD_DIR` 调整位置。
 
 试卷流程：先调用 `POST /api/practice/papers/{id}/start` 获取会话，再用 `POST /api/practice/answer` 逐题提交；试卷模式提交时不返回标准答案。交卷调用 `POST /api/practice/sessions/{id}/finish`，返回成绩与解析。服务端按题卷时长限制提交，重复提交同一道题会拒绝。`GET /api/practice/sessions` 返回个人最近练习记录。
-页面刷新后可用 `GET /api/practice/papers/active` 恢复最近一场未交卷试卷及其剩余时间。开始新试卷时，上一场未交卷会话自动结束。
+考试期间可以查看全卷、按题号跳转和回看已提交选项。未交卷时，`GET /api/practice/papers/active` 返回最近一场会话和已提交的选项，用于恢复作答进度及剩余时间。开始新试卷时，上一场未交卷会话自动结束。
 
 批量导入使用 `POST /api/admin/questions/batch`，请求体为最多 100 个题目对象的 JSON 数组；字段包括 `categoryId`、`stem`、`optionA` 至 `optionD`、`answer`、`explanation`、`status`。资料文件通过 `POST /api/admin/resources/upload` 上传，大小上限 20 MB；获取文件需登录，上传仅限管理员。
 交流区的新帖子进入 `PENDING` 状态，管理员在内容审核页通过后才会公开。
@@ -73,7 +76,7 @@ Swagger UI：`http://localhost:8080/swagger-ui.html`；健康检查：`http://lo
 
 用户端已接通的流程：题库或题卷练习提交答案、查看解析与报告；新建或完成计划任务；收藏题目和资料；发布社区问题及回复。`GET /api/papers/{id}/questions` 只返回题干和选项，答案与解析仅在提交后返回。资料没有 `fileUrl` 时，前端显示待上传状态。
 
-演示试卷由平台原创示例题组成。若数据库仍保留旧版种子数据中的“真题”标题，前端会标明“演示题卷”；正式真题需取得授权并重新导入。
+初始化脚本提供平台原创演示卷。额外导入的国考、江苏省考回忆整理卷带版本标记，参考答案取自第三方题库。题目来源记录在 `question.source`，本机配图在 `frontend/public/paper-assets`，该目录不纳入 Git。用于本机学习研究的回忆整理卷不会随新库初始化导入，可查阅[来源及版权说明](https://github.com/ProfessorZhi/gwy-zhenti#版权与免责声明)。
 
 AI 接口采用 OpenAI 兼容 `POST {AI_BASE_URL}/chat/completions` 格式，需配置 `AI_BASE_URL`、`AI_API_KEY`、`AI_MODEL`。未配置时服务仍正常启动，问答接口会返回 503 中文提示。AI 密钥和数据库密码不应提交。
 
